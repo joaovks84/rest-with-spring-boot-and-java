@@ -1,6 +1,7 @@
 package com.github.joaovks84.rest_with_spring_boot_and_java.model;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class Person implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -37,5 +38,17 @@ public class Person implements Serializable {
     }
     public String getGender(){
         return gender;
+    }
+    public void setGender(String gender){
+        this.gender = gender;
+    }
+    @Override
+    public boolean equals(Object o) {
+        if(!(o instanceof Person person)) return false;
+        return Objects.equals(getId(), person.getId()) && Objects.equals(getFirstName(), person.getFirstName()) && Objects.equals(getLastName(), person.getLastName());
+    }
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId(), getFirstName(), getLastName(), getAddress(), getGender());
     }
 }
