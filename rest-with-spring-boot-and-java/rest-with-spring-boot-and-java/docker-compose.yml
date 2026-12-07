@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: spring_boot
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Joao2204
+    ports:
+      - "5488:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:

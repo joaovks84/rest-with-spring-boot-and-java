@@ -1,2 +1,11 @@
 server:
   port: 8081
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5488/app_db
+    username: postgres
+    password: Joao2204
+  jpa:
+    hibernate:
+      ddl-auto: update

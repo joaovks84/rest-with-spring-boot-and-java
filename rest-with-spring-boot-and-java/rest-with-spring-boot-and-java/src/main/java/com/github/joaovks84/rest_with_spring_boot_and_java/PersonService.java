@@ -15,6 +15,7 @@ public class PersonService {
     private Logger logger = Logger.getLogger(PersonService.class.getName());
 
     public List<Person> findAll(){
+        logger.info("Finding all persons");
         List<Person> persons = new ArrayList<>();
         for(int i = 0; i < 8; i++){
             Person person = mockPerson(i);
@@ -33,18 +34,29 @@ public class PersonService {
         person.setGender("Masculino");
         return person;
     }
-    private Person mockPerson(int i){
+    private Person mockPerson(int i) {
         Person person = new Person();
 
         person.setId(counter.incrementAndGet());
         person.setFirstName("First Name: " + i);
         person.setLastName("Last Name: " + i);
         person.setAddress("Address: " + i);
-        if(i % 2 == 0){
+        if (i % 2 == 0) {
             person.setGender("Masculino");
-        }else{
+        } else {
             person.setGender("Feminino");
         }
         return person;
+    }
+    public Person create(Person person){
+        logger.info("Creating person: " + person);
+        return person;
+    }
+    public Person update(Person person){
+        logger.info("Uptade person: " + person);
+        return person;
+    }
+    public void delete(String id){
+        logger.info("Deleting person: " + id);
     }
 }
