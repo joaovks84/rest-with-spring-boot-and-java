@@ -1,6 +1,6 @@
 package com.github.joaovks84.rest_with_spring_boot_and_java.controllers;
 
-import com.github.joaovks84.rest_with_spring_boot_and_java.ProductService;
+import com.github.joaovks84.rest_with_spring_boot_and_java.service.ProductService;
 import com.github.joaovks84.rest_with_spring_boot_and_java.model.Product;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;

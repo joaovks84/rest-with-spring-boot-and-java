@@ -1,4 +1,4 @@
-package com.github.joaovks84.rest_with_spring_boot_and_java;
+package com.github.joaovks84.rest_with_spring_boot_and_java.service;
 
 import com.github.joaovks84.rest_with_spring_boot_and_java.model.Product;
 import org.springframework.stereotype.Service;
