@@ -13,3 +13,7 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
     show-sql: false
+logging:
+  level:
+    com.github.joaovks84: DEBUG
+    root:

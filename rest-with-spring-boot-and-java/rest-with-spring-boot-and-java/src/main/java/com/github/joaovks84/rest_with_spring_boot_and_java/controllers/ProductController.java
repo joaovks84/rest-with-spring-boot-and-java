@@ -7,6 +7,8 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/Product")
 public class ProductController {
@@ -27,5 +29,9 @@ public class ProductController {
     @RequestMapping(value = "/{id}", method = RequestMethod.DELETE)
     public void deleteProduct(@PathVariable Long id){
         service.deleteProduct(id);
+    }
+    @RequestMapping(value = "/List", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
+    public List<Product> findAllProducts(){
+        return service.findAllProducts();
     }
 }

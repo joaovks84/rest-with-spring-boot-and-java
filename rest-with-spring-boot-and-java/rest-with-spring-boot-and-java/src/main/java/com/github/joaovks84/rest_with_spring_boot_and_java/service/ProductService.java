@@ -6,6 +6,7 @@ import com.github.joaovks84.rest_with_spring_boot_and_java.repository.ProductRep
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Logger;
 
@@ -41,5 +42,9 @@ public class ProductService {
         Product entity = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
         repository.delete(entity);
+    }
+    public List<Product> findAllProducts(){
+        logger.info("Finding all products");
+        return repository.findAll();
     }
 }
