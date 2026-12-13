@@ -1,14 +1,24 @@
 package com.github.joaovks84.rest_with_spring_boot_and_java.model;
 
-import java.io.Serializable;
+import jakarta.persistence.*;
 
+import java.io.Serializable;
+@Entity
+@Table(name = "product")
 public class Product implements Serializable {
     private static final long serialVersionUID = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column (name = "name", nullable = false, length = 100)
     private String name;
+    @Column (name = "description", nullable = false, length = 100)
     private String description;
+    @Column (name = "category", nullable = false, length = 100)
     private String category;
+    @Column (name = "price", nullable = false, length = 20)
     private double price;
+    @Column (name = "image", nullable = false, length = 100)
     private String image;
 
     public Product(){}
