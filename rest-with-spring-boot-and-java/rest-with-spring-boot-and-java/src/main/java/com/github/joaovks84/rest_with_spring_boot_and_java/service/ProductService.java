@@ -1,6 +1,6 @@
 package com.github.joaovks84.rest_with_spring_boot_and_java.service;
 
-import com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.ProductDTO;
+import com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.v1.ProductDTO;
 import static com.github.joaovks84.rest_with_spring_boot_and_java.mapper.ObjectMapper.parseObject;
 import static com.github.joaovks84.rest_with_spring_boot_and_java.mapper.ObjectMapper.parseListObject;
 import com.github.joaovks84.rest_with_spring_boot_and_java.exception.ResourceNotFoundException;

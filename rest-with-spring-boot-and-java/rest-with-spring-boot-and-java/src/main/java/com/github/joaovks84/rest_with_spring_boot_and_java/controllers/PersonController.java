@@ -1,6 +1,7 @@
 package com.github.joaovks84.rest_with_spring_boot_and_java.controllers;
 
-import com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.PersonDTO;
+import com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.v1.PersonDTO;
+import com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.v2.PersonDTOV2;
 import com.github.joaovks84.rest_with_spring_boot_and_java.service.PersonService;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,5 +34,9 @@ public class PersonController {
     @RequestMapping(value = "/{id}", method = RequestMethod.DELETE)
     public void deletePerson(@PathVariable Long id){
         service.delete(id);
+    }
+    @PostMapping(value = "/v2", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public PersonDTOV2 createPersonV2 (@RequestBody PersonDTOV2 person){
+        return service.createPersonV2(person);
     }
 }

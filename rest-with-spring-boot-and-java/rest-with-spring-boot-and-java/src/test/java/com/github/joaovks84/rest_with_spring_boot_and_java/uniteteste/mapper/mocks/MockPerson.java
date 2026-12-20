@@ -2,7 +2,7 @@ package com.github.joaovks84.rest_with_spring_boot_and_java.uniteteste.mapper.mo
 import java.util.ArrayList;
 import java.util.List;
 
-import com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.PersonDTO;
+import com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.v1.PersonDTO;
 import com.github.joaovks84.rest_with_spring_boot_and_java.model.Person;
 
 public class MockPerson {

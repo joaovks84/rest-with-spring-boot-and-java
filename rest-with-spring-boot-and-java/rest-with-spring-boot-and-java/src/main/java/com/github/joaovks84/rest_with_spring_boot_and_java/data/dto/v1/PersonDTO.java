@@ -1,8 +1,6 @@
-package com.github.joaovks84.rest_with_spring_boot_and_java.data.dto;
+package com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.v1;
 
 
-
-import jakarta.persistence.Entity;
 
 import java.io.Serializable;
 import java.util.Objects;
