@@ -39,6 +39,12 @@ public class PersonService {
                 .orElseThrow(() -> new ResourceNotFoundException("Not records found for this id"));
         return parseObject(entity, PersonDTO.class);
     }
+    public List<PersonDTOV2> findAllV2(){
+        logger.info("Finding all person v2");
+        var persons = repository.findAll();
+        return persons.stream().map(personMapper::convertEntityToDTO).toList(); // stream - tubo por onde os elementos vao passar um a um para serem processador
+        //map vai tranformar cada person que passar em PersonDTOV2, to list lista todos os itens
+    }
     public PersonDTO create(PersonDTO person){
         logger.info("Creating person: " + person);
         var entity = parseObject(person, Person.class);

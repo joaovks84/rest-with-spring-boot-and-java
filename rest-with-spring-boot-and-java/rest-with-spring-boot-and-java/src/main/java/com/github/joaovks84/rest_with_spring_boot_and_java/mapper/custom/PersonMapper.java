@@ -12,7 +12,7 @@ public class PersonMapper {
         dto.setId(person.getId());
         dto.setFirstName(person.getFirstName());
         dto.setLastName(person.getLastName());
-        dto.setBirthDate(new Date());
+        dto.setBirthDate(person.getBirthDate());
         dto.setGender(person.getGender());
         dto.setAddress(person.getAddress());
 
@@ -24,7 +24,7 @@ public class PersonMapper {
         entity.setId(person.getId());
         entity.setFirstName(person.getFirstName());
         entity.setLastName(person.getLastName());
-        //entity.setBirthDate(new Date());
+        entity.setBirthDate(person.getBirthDate());
         entity.setGender(person.getGender());
         entity.setAddress(person.getAddress());
 

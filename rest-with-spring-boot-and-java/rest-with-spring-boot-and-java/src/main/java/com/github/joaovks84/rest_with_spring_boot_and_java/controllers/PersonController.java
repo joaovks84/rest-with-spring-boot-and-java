@@ -39,4 +39,8 @@ public class PersonController {
     public PersonDTOV2 createPersonV2 (@RequestBody PersonDTOV2 person){
         return service.createPersonV2(person);
     }
+    @GetMapping(value = "/v2", produces = MediaType.APPLICATION_JSON_VALUE)
+    public List<PersonDTOV2> findAllV2(){
+        return service.findAllV2();
+    }
 }

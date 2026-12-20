@@ -1,8 +1,11 @@
 package com.github.joaovks84.rest_with_spring_boot_and_java.model;
 
+import com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.v2.PersonDTOV2;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Objects;
 @Entity
 @Table(name ="person")
@@ -11,53 +14,75 @@ public class Person implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column (name = "firstName", nullable = false, length = 50)
+    @Column(name = "firstName", nullable = false, length = 50)
     private String firstName;
-    @Column (name = "lastName", nullable = false, length = 50)
+    @Column(name = "lastName", nullable = false, length = 50)
     private String lastName;
-    @Column (name = "address", nullable = false, length = 50)
+    @Column(name = "address", nullable = false, length = 50)
     private String address;
-    @Column (name = "gender", nullable = false, length = 12)
+    @Column(name = "gender", nullable = false, length = 12)
     private String gender;
+    @Column(name = "birthDate", length = 20)
+    private Date birthDate;
 
-    public Person() {}
-    public Long getId(){
+    public Person() {
+    }
+
+    public Long getId() {
         return id;
     }
-    public void setId(Long id){
+
+    public void setId(Long id) {
         this.id = id;
     }
-    public String getFirstName(){
+
+    public String getFirstName() {
         return firstName;
     }
-    public void setFirstName(String firstName){
+
+    public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
-    public String getLastName(){
+
+    public String getLastName() {
         return lastName;
     }
-    public void setLastName(String lastName){
+
+    public void setLastName(String lastName) {
         this.lastName = lastName;
     }
-    public String getAddress(){
+
+    public String getAddress() {
         return address;
     }
-    public void setAddress(String address){
+
+    public void setAddress(String address) {
         this.address = address;
     }
-    public String getGender(){
+
+    public String getGender() {
         return gender;
     }
-    public void setGender(String gender){
+
+    public void setGender(String gender) {
         this.gender = gender;
+    }
+
+    public Date getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(Date birthDate) {
+        this.birthDate = birthDate;
     }
     @Override
     public boolean equals(Object o) {
-        if(!(o instanceof Person person)) return false;
-        return Objects.equals(getId(), person.getId()) && Objects.equals(getFirstName(), person.getFirstName()) && Objects.equals(getLastName(), person.getLastName());
+        if (!(o instanceof Person person)) return false;
+        return Objects.equals(getId(), person.getId()) && Objects.equals(getFirstName(), person.getFirstName()) && Objects.equals(getLastName(), person.getLastName()) && Objects.equals(getAddress(), person.getAddress()) && Objects.equals(getGender(), person.getGender() ) && Objects.equals(getBirthDate(), person.getBirthDate());
     }
+
     @Override
     public int hashCode() {
-        return Objects.hash(getId(), getFirstName(), getLastName(), getAddress(), getGender());
+        return Objects.hash(getId(), getFirstName(), getLastName(), getAddress(), getGender(), getBirthDate());
     }
 }
