@@ -1,7 +1,8 @@
 package com.github.joaovks84.rest_with_spring_boot_and_java.controllers;
 
+import com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.PersonDTO;
 import com.github.joaovks84.rest_with_spring_boot_and_java.service.PersonService;
-import com.github.joaovks84.rest_with_spring_boot_and_java.model.Person;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -14,19 +15,19 @@ public class PersonController {
     @Autowired
     private PersonService service; //injecao de dependencia com @Service
     @RequestMapping(value = "/{id}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
-    public Person findById(@PathVariable("id") Long id){
+    public PersonDTO findById(@PathVariable("id") Long id){
         return service.findById(id);
     }
     @RequestMapping(method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Person> findAll(){
+    public List<PersonDTO> findAll(){
         return service.findAll();
     }
     @RequestMapping(method = RequestMethod.POST, consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public Person createPerson (@RequestBody Person person){
+    public PersonDTO createPerson (@RequestBody PersonDTO person){
         return service.create(person);
     }
     @RequestMapping(method = RequestMethod.PUT, consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public Person updatePerson (@RequestBody Person person){
+    public PersonDTO updatePerson (@RequestBody PersonDTO person){
         return service.update(person);
     }
     @RequestMapping(value = "/{id}", method = RequestMethod.DELETE)

@@ -15,5 +15,5 @@ spring:
     show-sql: false
 logging:
   level:
-    com.github.joaovks84: DEBUG
-    root:
+    com.github.joaovks84: INFO
+    root: INFO

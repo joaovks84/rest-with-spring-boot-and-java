@@ -1,6 +1,10 @@
 package com.github.joaovks84.rest_with_spring_boot_and_java.service;
 
+import com.github.joaovks84.rest_with_spring_boot_and_java.data.dto.PersonDTO;
 import com.github.joaovks84.rest_with_spring_boot_and_java.exception.ResourceNotFoundException;
+import static com.github.joaovks84.rest_with_spring_boot_and_java.mapper.ObjectMapper.parseListObject;
+import static com.github.joaovks84.rest_with_spring_boot_and_java.mapper.ObjectMapper.parseObject;
+
 import com.github.joaovks84.rest_with_spring_boot_and_java.model.Person;
 import com.github.joaovks84.rest_with_spring_boot_and_java.repository.PersonRepository;
 import org.slf4j.Logger;
@@ -19,36 +23,24 @@ public class PersonService {
     PersonRepository repository;
 
 
-    public List<Person> findAll(){
+    public List<PersonDTO> findAll(){
         logger.info("Finding all persons");
 
-        return repository.findAll();
+        return parseListObject(repository.findAll(), PersonDTO.class);
     }
-    public Person findById(Long id){
+    public PersonDTO findById(Long id){
         logger.info("Finding one person: " + id);
 
-        return repository.findById(id)
+        var entity = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Not records found for this id"));
+        return parseObject(entity, PersonDTO.class);
     }
-    private Person mockPerson(int i) {
-        Person person = new Person();
-
-        person.setId(counter.incrementAndGet());
-        person.setFirstName("First Name: " + i);
-        person.setLastName("Last Name: " + i);
-        person.setAddress("Address: " + i);
-        if (i % 2 == 0) {
-            person.setGender("Masculino");
-        } else {
-            person.setGender("Feminino");
-        }
-        return person;
-    }
-    public Person create(Person person){
+    public PersonDTO create(PersonDTO person){
         logger.info("Creating person: " + person);
-        return repository.save(person);
+        var entity = parseObject(person, Person.class);
+        return parseObject(repository.save(entity), PersonDTO.class) ;
     }
-    public Person update(Person person){
+    public PersonDTO update(PersonDTO person){
         logger.info("Uptade person: " + person);
         Person entity = repository.findById(person.getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Not records found for this id"));
@@ -57,7 +49,8 @@ public class PersonService {
         entity.setAddress(person.getAddress());
         entity.setGender(person.getGender());
 
-        return repository.save(person);
+
+        return parseObject(repository.save(entity), PersonDTO.class) ;
     }
     public void delete(Long id){
         logger.info("Deleting person: " + id);
